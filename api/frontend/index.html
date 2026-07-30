@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mikaelson Laboratory Technologies — Diabetes Risk Instrument</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1E24;
+    --ink-soft:#243B42;
+    --paper:#F2F0E9;
+    --panel:#FFFFFE;
+    --slate:#5B6E71;
+    --hair:#D8D3C4;
+    --teal:#1E8A79;
+    --teal-deep:#12594E;
+    --teal-wash:#E1EEEB;
+    --brass:#B08D57;
+    --brass-soft:#EFE6D3;
+    --alert:#B23A3A;
+    --alert-wash:#F5E2E1;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+  }
+
+  /* ---------- Nameplate header ---------- */
+  .nameplate{
+    background:var(--ink);
+    color:var(--paper);
+    padding:22px 5vw 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+    border-bottom:3px solid var(--brass);
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .badge{
+    width:44px;height:44px;flex:0 0 auto;
+  }
+  .brand-text .co{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:19px;
+    letter-spacing:0.01em;
+    line-height:1.15;
+  }
+  .brand-text .div{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-top:3px;
+  }
+  .serial{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:#9FB1B5;
+    text-align:right;
+    line-height:1.6;
+  }
+  .serial b{color:var(--paper);font-weight:500;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:56px 5vw 44px;
+    max-width:1180px;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:40px;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--hair);
+  }
+  .hero h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(30px,4vw,44px);
+    line-height:1.08;
+    margin:0 0 14px;
+    max-width:560px;
+    letter-spacing:-0.01em;
+  }
+  .hero p{
+    font-size:15px;
+    color:var(--slate);
+    max-width:460px;
+    line-height:1.65;
+    margin:0;
+  }
+  .hero-mark{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--teal-deep);
+    margin:0 0 12px;
+  }
+  .spec-strip{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+  }
+  .spec{
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .spec .n{font-size:22px;font-weight:600;color:var(--ink);}
+  .spec .l{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--slate);margin-top:2px;}
+
+  /* ---------- Instrument body ---------- */
+  .instrument{
+    max-width:1180px;
+    margin:0 auto;
+    padding:44px 5vw 70px;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:28px;
+    align-items:start;
+  }
+  @media (max-width:860px){ .instrument{grid-template-columns:1fr;} }
+
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--hair);
+    box-shadow:0 1px 2px rgba(15,30,36,0.04), 0 18px 40px rgba(15,30,36,0.05);
+  }
+  .panel-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 26px;
+    border-bottom:1px solid var(--hair);
+  }
+  .panel-head .t{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--slate);
+  }
+  .panel-head .sample-btn{
+    font-family:'Inter',sans-serif;
+    font-size:12px;
+    font-weight:600;
+    color:var(--teal-deep);
+    background:var(--teal-wash);
+    border:1px solid var(--teal);
+    padding:6px 12px;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  .panel-head .sample-btn:hover{background:#D2E6E1;}
+
+  form{padding:26px;}
+  .field-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px 18px;
+  }
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field label{font-size:12.5px;color:var(--ink-soft);font-weight:600;}
+  .field .unit{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--slate);font-weight:400;}
+  .field input{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:15px;
+    padding:10px 11px;
+    border:1px solid var(--hair);
+    background:var(--paper);
+    color:var(--ink);
+    outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .field input:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-wash);}
+
+  button.predict{
+    margin-top:22px;
+    width:100%;
+    padding:14px 18px;
+    background:var(--teal-deep);
+    color:#F6FBFA;
+    border:none;
+    font-family:'Inter',sans-serif;
+    font-size:14.5px;
+    font-weight:700;
+    letter-spacing:0.01em;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  button.predict:hover{background:var(--teal);}
+  button.predict:disabled{background:var(--slate);cursor:wait;}
+
+  details.advanced{
+    margin-top:14px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--slate);
+  }
+  details.advanced summary{cursor:pointer;user-select:none;}
+  details.advanced .adv-row{
+    margin-top:10px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  details.advanced input{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    padding:6px 8px;
+    border:1px solid var(--hair);
+    background:var(--paper);
+    color:var(--ink);
+    flex:1;
+  }
+
+  /* ---------- Readout panel ---------- */
+  .readout{
+    padding:26px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    min-height:420px;
+    justify-content:center;
+  }
+  .dial-wrap{position:relative;width:236px;height:150px;}
+  .dial-value{
+    position:absolute;bottom:2px;left:0;right:0;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:32px;font-weight:600;color:var(--ink);
+  }
+  .dial-caption{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--slate);
+    margin-top:4px;
+  }
+  .verdict{
+    margin-top:20px;
+    padding:11px 24px;
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:19px;
+    border:1px solid var(--hair);
+  }
+  .verdict.negative{color:var(--teal-deep);background:var(--teal-wash);border-color:var(--teal);}
+  .verdict.positive{color:var(--alert);background:var(--alert-wash);border-color:var(--alert);}
+  .verdict-sub{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;color:var(--slate);margin-top:8px;
+  }
+
+  .idle{
+    color:var(--slate);
+    font-size:13.5px;
+    line-height:1.7;
+    max-width:270px;
+  }
+  .idle .m{
+    display:block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--brass);margin-bottom:10px;
+  }
+  .idle svg{margin-bottom:18px;opacity:0.55;}
+
+  .err{
+    margin-top:18px;
+    padding:11px 14px;
+    background:var(--alert-wash);
+    border:1px solid var(--alert);
+    color:var(--alert);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    text-align:left;
+    max-width:280px;
+  }
+
+  /* ---------- Footer / calibration cert ---------- */
+  footer{
+    border-top:1px solid var(--hair);
+    background:var(--panel);
+  }
+  .cert{
+    max-width:1180px;margin:0 auto;
+    padding:26px 5vw 34px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;
+  }
+  .cert-col{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--slate);line-height:1.9;}
+  .cert-col b{color:var(--ink-soft);}
+  .cert-disclaimer{
+    font-family:'Inter',sans-serif;
+    font-size:12px;color:var(--slate);max-width:420px;line-height:1.6;
+  }
+</style>
+</head>
+<body>
+
+<div class="nameplate">
+  <div class="brand">
+    <svg class="badge" viewBox="0 0 44 44" fill="none">
+      <rect x="1" y="1" width="42" height="42" rx="4" stroke="#B08D57" stroke-width="1.5"/>
+      <path d="M9 31V13l7 10 7-10 7 10v4" stroke="#F2F0E9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="22" cy="8.5" r="1.6" fill="#1E8A79"/>
+    </svg>
+    <div class="brand-text">
+      <div class="co">Mikaelson Laboratory Technologies</div>
+      <div class="div">Diagnostic Systems Division</div>
+    </div>
+  </div>
+  <div class="serial">
+    Instrument <b>MLT-DX-08</b> &nbsp;·&nbsp; Rev 1.0<br>
+    Model class: <b>Support Vector Classifier</b>
+  </div>
+</div>
+
+<div class="hero">
+  <div>
+    <p class="hero-mark">Screening instrument · Not a diagnosis</p>
+    <h1>Read diabetic risk from eight clinical measurements.</h1>
+    <p>Enter a patient's values below, or load the pre-set trial reading to see the instrument in action. The model returns a probability and a flagged verdict in under a second.</p>
+  </div>
+  <div class="spec-strip">
+    <div class="spec"><div class="n">81.4%</div><div class="l">ROC&#8209;AUC</div></div>
+    <div class="spec"><div class="n">75.3%</div><div class="l">Test accuracy</div></div>
+    <div class="spec"><div class="n">768</div><div class="l">Training cases</div></div>
+  </div>
+</div>
+
+<div class="instrument">
+
+  <div class="panel">
+    <div class="panel-head">
+      <span class="t">Patient input</span>
+      <button type="button" class="sample-btn" id="loadSample">Load trial reading</button>
+    </div>
+    <form id="predictForm">
+      <div class="field-grid">
+        <div class="field">
+          <label>Pregnancies <span class="unit">count</span></label>
+          <input type="number" id="pregnancies" min="0" max="20" step="1" placeholder="e.g. 2" required>
+        </div>
+        <div class="field">
+          <label>Age <span class="unit">years</span></label>
+          <input type="number" id="age" min="1" max="120" step="1" placeholder="e.g. 33" required>
+        </div>
+        <div class="field">
+          <label>Glucose <span class="unit">mg/dL</span></label>
+          <input type="number" id="glucose" min="0" max="300" step="0.1" placeholder="e.g. 120" required>
+        </div>
+        <div class="field">
+          <label>Blood pressure <span class="unit">mm Hg</span></label>
+          <input type="number" id="bloodPressure" min="0" max="200" step="0.1" placeholder="e.g. 72" required>
+        </div>
+        <div class="field">
+          <label>Skin thickness <span class="unit">mm</span></label>
+          <input type="number" id="skinThickness" min="0" max="100" step="0.1" placeholder="e.g. 23" required>
+        </div>
+        <div class="field">
+          <label>Insulin <span class="unit">&micro;U/mL</span></label>
+          <input type="number" id="insulin" min="0" max="900" step="0.1" placeholder="e.g. 94" required>
+        </div>
+        <div class="field">
+          <label>BMI <span class="unit">kg/m&sup2;</span></label>
+          <input type="number" id="bmi" min="0" max="80" step="0.1" placeholder="e.g. 28.5" required>
+        </div>
+        <div class="field">
+          <label>Pedigree function <span class="unit">score</span></label>
+          <input type="number" id="pedigree" min="0" max="3" step="0.001" placeholder="e.g. 0.35" required>
+        </div>
+      </div>
+
+      <button class="predict" type="submit" id="predictBtn">Run prediction</button>
+
+      <details class="advanced">
+        <summary>Instrument configuration</summary>
+        <div class="adv-row">
+          <label for="apiUrl">API endpoint:</label>
+          <input type="text" id="apiUrl" value="http://127.0.0.1:8000/predict">
+        </div>
+      </details>
+    </form>
+  </div>
+
+  <div class="panel readout">
+    <div id="idleState" class="idle">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="28" stroke="#5B6E71" stroke-width="1.5"/>
+        <path d="M32 18v6M32 40v6M18 32h6M40 32h6" stroke="#5B6E71" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="32" cy="32" r="3" fill="#B08D57"/>
+      </svg>
+      <span class="m">Standing by</span>
+      Load the trial reading or enter values, then run a prediction to see the risk dial move.
+    </div>
+
+    <div id="liveState" style="display:none;">
+      <div class="dial-wrap">
+        <svg viewBox="0 0 236 150" width="236" height="150">
+          <path d="M 20 128 A 98 98 0 0 1 216 128" fill="none" stroke="#E3DECF" stroke-width="16" stroke-linecap="round"/>
+          <path id="dialArc" d="M 20 128 A 98 98 0 0 1 216 128" fill="none" stroke="#1E8A79" stroke-width="16" stroke-linecap="round" stroke-dasharray="308" stroke-dashoffset="308"/>
+          <g id="ticks" stroke="#9FB1B5" stroke-width="1"></g>
+          <line id="needle" x1="118" y1="128" x2="118" y2="46" stroke="#0F1E24" stroke-width="2" stroke-linecap="round" transform="rotate(-90 118 128)"/>
+          <circle cx="118" cy="128" r="5" fill="#0F1E24"/>
+        </svg>
+        <div class="dial-value" id="dialValue">--</div>
+      </div>
+      <p class="dial-caption">Estimated diabetic probability</p>
+      <div class="verdict" id="verdictBox">--</div>
+      <p class="verdict-sub" id="verdictSub"></p>
+    </div>
+
+    <div id="errState" class="err" style="display:none;"></div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="cert">
+    <div class="cert-col">
+      <b>Calibration record</b><br>
+      Trained on the Pima Indians Diabetes dataset (n=768)<br>
+      Classifier: SVM, linear kernel, C=0.01, class-weighted<br>
+      Validated by 5-fold stratified cross-validation
+    </div>
+    <div class="cert-disclaimer">
+      This instrument is a portfolio and educational demonstration. It is not a certified medical device and must not be used for clinical diagnosis or treatment decisions.
+    </div>
+  </div>
+</footer>
+
+<script>
+const form = document.getElementById('predictForm');
+const predictBtn = document.getElementById('predictBtn');
+const idleState = document.getElementById('idleState');
+const liveState = document.getElementById('liveState');
+const errState = document.getElementById('errState');
+const dialArc = document.getElementById('dialArc');
+const dialValue = document.getElementById('dialValue');
+const verdictBox = document.getElementById('verdictBox');
+const verdictSub = document.getElementById('verdictSub');
+const needle = document.getElementById('needle');
+const loadSampleBtn = document.getElementById('loadSample');
+
+const ARC_LENGTH = 308;
+
+// Draw tick marks around the dial once, on load
+(function drawTicks(){
+  const ticksGroup = document.getElementById('ticks');
+  const cx = 118, cy = 128, rOuter = 98, rInner = 88;
+  for (let i = 0; i <= 10; i++){
+    const angle = Math.PI - (i / 10) * Math.PI; // 180deg sweep, left to right
+    const x1 = cx + rOuter * Math.cos(angle);
+    const y1 = cy - rOuter * Math.sin(angle);
+    const x2 = cx + rInner * Math.cos(angle);
+    const y2 = cy - rInner * Math.sin(angle);
+    const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1', x1); line.setAttribute('y1', y1);
+    line.setAttribute('x2', x2); line.setAttribute('y2', y2);
+    ticksGroup.appendChild(line);
+  }
+})();
+
+const SAMPLE = {
+  pregnancies: 2, glucose: 120, bloodPressure: 72, skinThickness: 23,
+  insulin: 94, bmi: 28.5, pedigree: 0.35, age: 33
+};
+
+function loadSample(){
+  Object.entries(SAMPLE).forEach(([key, val]) => {
+    const el = document.getElementById(key);
+    if (el) el.value = val;
+  });
+}
+loadSampleBtn.addEventListener('click', loadSample);
+// Pre-fill on first load so the instrument never looks empty/broken
+loadSample();
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  errState.style.display = 'none';
+
+  const apiUrl = document.getElementById('apiUrl').value.trim();
+  const payload = {
+    pregnancies: Number(document.getElementById('pregnancies').value),
+    glucose: Number(document.getElementById('glucose').value),
+    blood_pressure: Number(document.getElementById('bloodPressure').value),
+    skin_thickness: Number(document.getElementById('skinThickness').value),
+    insulin: Number(document.getElementById('insulin').value),
+    bmi: Number(document.getElementById('bmi').value),
+    diabetes_pedigree_function: Number(document.getElementById('pedigree').value),
+    age: Number(document.getElementById('age').value)
+  };
+
+  predictBtn.disabled = true;
+  predictBtn.textContent = 'Reading…';
+
+  try {
+    const res = await fetch(apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (!res.ok) {
+      const errBody = await res.json().catch(() => ({}));
+      throw new Error(errBody.detail ? JSON.stringify(errBody.detail) : `Request failed (${res.status})`);
+    }
+
+    const data = await res.json();
+    const probability = data.diabetic_probability;
+    const isDiabetic = data.prediction === 'Diabetic';
+
+    idleState.style.display = 'none';
+    liveState.style.display = 'block';
+
+    dialValue.textContent = Math.round(probability * 100) + '%';
+    const color = isDiabetic ? '#B23A3A' : '#1E8A79';
+    dialArc.style.stroke = color;
+    dialArc.style.strokeDashoffset = ARC_LENGTH - (probability * ARC_LENGTH);
+
+    const needleAngle = -90 + (probability * 180); // sweep from -90deg to +90deg
+    needle.style.transformOrigin = '118px 128px';
+    needle.setAttribute('transform', `rotate(${needleAngle} 118 128)`);
+
+    verdictBox.textContent = data.prediction;
+    verdictBox.className = 'verdict ' + (isDiabetic ? 'positive' : 'negative');
+    verdictSub.textContent = isDiabetic
+      ? 'Reading exceeds the flagged threshold — recommend clinical follow-up.'
+      : 'Reading falls within the unflagged range.';
+
+  } catch (err) {
+    liveState.style.display = 'none';
+    idleState.style.display = 'none';
+    errState.style.display = 'block';
+    errState.textContent = 'Instrument offline: ' + err.message + ' — check the API endpoint is running and reachable.';
+  } finally {
+    predictBtn.disabled = false;
+    predictBtn.textContent = 'Run prediction';
+  }
+});
+</script>
+
+</body>
+</html>
